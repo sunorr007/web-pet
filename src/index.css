@@ -1,0 +1,346 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+
+    --color-cream: #FFF9F0;
+    --color-coral: #FF7A45;
+    --color-coral-light: #FF9A6E;
+    --color-text: #1A1A1A;
+    --color-text-secondary: #4D4D4D;
+    --color-text-muted: #8C8C8C;
+    --color-dark: #2B1E16;
+    --color-dark-footer: #1A1A1A;
+  }
+
+  body {
+    font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text);
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Liquid Glass Base */
+  .liquid-glass {
+    background: rgba(255, 249, 240, 0.4);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: none;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+      inset 0 1px 1px rgba(255, 255, 255, 0.65),
+      0 8px 32px rgba(255, 122, 69, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.25;
+  }
+
+  .liquid-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 35% at 65% 10%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Liquid Glass Hover State */
+  .liquid-glass-hover {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .liquid-glass-hover:hover {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+      inset 0 1px 1px rgba(255, 255, 255, 0.9),
+      0 12px 40px rgba(255, 122, 69, 0.12);
+  }
+
+  /* Liquid Glass Strong */
+  .liquid-glass-strong {
+    background: rgba(255, 249, 240, 0.55);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border: none;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75),
+      0 8px 32px rgba(255, 122, 69, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .liquid-glass-strong::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.3;
+  }
+
+  .liquid-glass-strong::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, 0.22) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 35% at 65% 10%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Dark variant for footer */
+  .liquid-glass-dark {
+    background: rgba(43, 30, 22, 0.5);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: none;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+      inset 0 1px 1px rgba(255, 255, 255, 0.2),
+      0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Primary Button */
+  .btn-primary {
+    background-color: var(--color-coral);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background-color: #FF6A30;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(255, 122, 69, 0.3);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+
+  /* Outline Button */
+  .btn-outline {
+    background-color: transparent;
+    color: var(--color-coral);
+    padding: 14px 32px;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1.5px solid var(--color-coral);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-outline:hover {
+    background-color: rgba(255, 122, 69, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline:active {
+    transform: scale(0.96);
+  }
+
+  /* Section Title */
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  /* Section Subtitle */
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    max-width: 560px;
+  }
+
+  /* 3D Grid Styles */
+  .perspective-container {
+    perspective: 1200px;
+    perspective-origin: 50% 50%;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .grid-3d {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    --grid-inner-scale: 0.5;
+  }
+
+  .grid-3d-item {
+    transform-style: preserve-3d;
+  }
+
+  .grid-3d-item-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: 50% 50%;
+    transform: scale(var(--grid-inner-scale));
+  }
+
+  /* Text morph animation classes */
+  .text-morph-word {
+    display: inline-block;
+    transform-origin: center center;
+    will-change: transform, filter;
+  }
+
+  /* Scroll reveal */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* Flow step connector */
+  .flow-step-connector {
+    position: relative;
+  }
+
+  .flow-step-connector::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 40px;
+    bottom: -16px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--color-coral), rgba(255, 122, 69, 0.2));
+  }
+
+  .flow-step-connector:last-child::before {
+    display: none;
+  }
+
+  /* Glow dot */
+  .glow-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-coral);
+    box-shadow: 0 0 12px rgba(255, 122, 69, 0.5), 0 0 24px rgba(255, 122, 69, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+}
+
+@layer utilities {
+  .text-coral {
+    color: var(--color-coral);
+  }
+  .bg-coral {
+    background-color: var(--color-coral);
+  }
+  .bg-cream {
+    background-color: var(--color-cream);
+  }
+  .bg-dark {
+    background-color: var(--color-dark);
+  }
+}
