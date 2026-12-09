@@ -20,18 +20,16 @@ npm run preview  # 预览生产构建
 
 ## 部署
 
-线上地址：<https://sunorr007.github.io/web-pet/>
+线上地址：<https://fenghongtech.cn/>
 
-推送到 `main` 分支后，GitHub Actions（[.github/workflows/deploy.yml](.github/workflows/deploy.yml)）会自动构建并部署到 GitHub Pages。
-
-首次部署需在仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
+推送到 `main` 分支后，GitHub Actions（[.github/workflows/deploy.yml](.github/workflows/deploy.yml)）会自动构建并部署到 GitHub Pages。仓库 Pages 配置了自定义域名 `fenghongtech.cn`，因此站点在域名根路径提供。
 
 ### 路径约定（重要）
 
-项目部署在 GitHub Pages 的项目页子路径 `/web-pet/` 下，`vite.config.ts` 中配置了：
+`vite.config.ts` 中配置了：
 
 ```ts
-base: '/web-pet/'
+base: '/'
 ```
 
 因此：
@@ -45,9 +43,9 @@ base: '/web-pet/'
   ```
 
 - `index.html` 中的静态资源使用 Vite 占位符 `%BASE_URL%`，例如 `%BASE_URL%logo.png`。
-- 不要硬编码 `/xxx.jpg` 这类以 `/` 开头的绝对路径，否则在子路径部署时会 404。
+- 不要硬编码 `/xxx.jpg` 这类以 `/` 开头的绝对路径。
 
-若以后绑定自定义域名并改为根路径部署，只需把 `base` 改为 `'/'`，资源引用方式无需调整。
+如果以后移除自定义域名、改回 `https://sunorr007.github.io/web-pet/` 项目页，需要把 `base` 改回 `'/web-pet/'`，资源引用方式无需调整。
 
 ## 说明
 

@@ -4,8 +4,8 @@ import { defineConfig } from "vite"
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages 项目页部署在 /web-pet/ 子路径下
-  base: "/web-pet/",
+  // 自定义域名 fenghongtech.cn 的站点根路径
+  base: "/",
   plugins: [react()],
   server: {
     port: 3000,
