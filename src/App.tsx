@@ -6,8 +6,8 @@ import Hero from './sections/Hero'
 import ValueProp from './sections/ValueProp'
 import FlowSection from './sections/FlowSection'
 import Community from './sections/Community'
+import Faq from './sections/Faq'
 import Footer from './sections/Footer'
-import SeoText from './sections/SeoText'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -44,8 +44,8 @@ function App() {
       <ValueProp />
       <FlowSection />
       <Community />
+      <Faq />
       <Footer />
-      <SeoText />
     </div>
   )
 }
