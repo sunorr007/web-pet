@@ -42,11 +42,15 @@ jobs:
         run: node scripts/indexnow.mjs
 
       - name: Submit to Baidu
-        if: ${{ secrets.BAIDU_PUSH_TOKEN != '' }}
         continue-on-error: true
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
-        run: node scripts/baidu-push.mjs --limit 10
+        run: |
+          if [ -n "$BAIDU_PUSH_TOKEN" ]; then
+            node scripts/baidu-push.mjs --limit 10
+          else
+            echo "skip: BAIDU_PUSH_TOKEN 未配置"
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
