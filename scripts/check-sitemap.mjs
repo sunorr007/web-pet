@@ -2,14 +2,14 @@
 /**
  * sitemap 协议校验（postbuild）。
  *
- * XML 能解析 ≠ 搜索引擎会读。真实踩过的坑：一个站的 sitemap index 里写了
- * 别的子域，而那个地址本身又是 index —— 跨主机 + 嵌套索引，sitemaps.org
- * 与 Google 两条都不认，但任何 XML 解析器都是绿的。
+ * XML 能解析 ≠ 协议正确。真实踩过的坑：一个站的 sitemap index 里写了
+ * 别的子域，而那个地址本身又是 index —— sitemaps.org 要求索引只引用同站
+ * sitemap，索引套索引也不在协议支持范围内；但任何 XML 解析器都是绿的。
  *
  * 检查项：
  *   1. dist/sitemap.xml 存在，根节点是 <sitemapindex>
  *   2. 索引每个 loc 与本站同主机（sitemaps.org: 一个 sitemap 只能一个主机）
- *   3. 索引只引用 sitemap 文件，不引用另一个 index（Google 不支持嵌套）
+ *   3. 索引只引用 sitemap 文件，不引用另一个 index（协议不支持索引套索引）
  *   4. 子 sitemap 是 <urlset>：条目同主机、https、无重复、≤50000 条、≤50MB
  *   5. robots.txt 恰好一条 Sitemap，且指向本站 /sitemap.xml
  *   6. 若存在 sitemap-index.xml（Astro 插件产物），必须与 sitemap.xml 字节一致
@@ -112,7 +112,7 @@ for (const loc of childLocs) {
   const xml = readFileSync(file, 'utf8');
   const root = rootOf(xml);
   if (root === 'sitemapindex') {
-    errors.push(`${loc} 本身是 sitemapindex —— Google 不支持嵌套索引`);
+    errors.push(`${loc} 本身是 sitemapindex —— 索引套索引不在协议支持范围内`);
     continue;
   }
   if (root !== 'urlset') {
