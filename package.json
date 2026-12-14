@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:deploy": "npm run build && npm run prerender && node scripts/check-build.mjs",
+    "build:deploy": "npm run build && npm run prerender && node scripts/check-sitemap.mjs --host=www.fenghongtech.cn && node scripts/check-build.mjs",
     "prerender": "node scripts/prerender.mjs",
     "og:cover": "node scripts/make-og-cover.mjs",
     "indexnow": "node scripts/indexnow.mjs",
