@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:deploy": "npm run build && npm run prerender",
+    "build:deploy": "npm run build && npm run prerender && node scripts/check-build.mjs",
     "prerender": "node scripts/prerender.mjs",
     "og:cover": "node scripts/make-og-cover.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "baidu:push": "node scripts/baidu-push.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

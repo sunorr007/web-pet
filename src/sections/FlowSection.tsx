@@ -87,7 +87,10 @@ const helpFlow: Step[] = [
 
 export default function FlowSection() {
   const [activeTab, setActiveTab] = useState<'service' | 'help'>('service')
-  const steps = activeTab === 'service' ? serviceFlow : helpFlow
+  const flows = [
+    { id: 'service' as const, label: '我是服务方', icon: HandHeart, steps: serviceFlow },
+    { id: 'help' as const, label: '我是需求方', icon: Search, steps: helpFlow },
+  ]
 
   return (
     <section
@@ -117,106 +120,114 @@ export default function FlowSection() {
           <div
             className="inline-flex rounded-full p-1.5"
             style={{ backgroundColor: 'rgba(255,255,255,0.8)' }}
+            role="tablist"
+            aria-label="使用指南"
           >
-            <button
-              onClick={() => setActiveTab('service')}
-              className="relative flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-300"
-              style={{
-                color: activeTab === 'service' ? '#FFFFFF' : '#4D4D4D',
-              }}
-            >
-              {activeTab === 'service' && (
-                <span
-                  className="absolute inset-0 rounded-full"
-                  style={{ backgroundColor: '#FF7A45' }}
-                />
-              )}
-              <HandHeart className="w-4 h-4 relative z-10" />
-              <span className="relative z-10">我是服务方</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('help')}
-              className="relative flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-300"
-              style={{
-                color: activeTab === 'help' ? '#FFFFFF' : '#4D4D4D',
-              }}
-            >
-              {activeTab === 'help' && (
-                <span
-                  className="absolute inset-0 rounded-full"
-                  style={{ backgroundColor: '#FF7A45' }}
-                />
-              )}
-              <Search className="w-4 h-4 relative z-10" />
-              <span className="relative z-10">我是需求方</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Flow Content */}
-        <div className="relative">
-          {/* Vertical dashed line */}
-          <div
-            className="absolute left-5 sm:left-6 top-8 bottom-8 w-px"
-            style={{
-              backgroundImage: 'repeating-linear-gradient(to bottom, #FF7A45 0, #FF7A45 6px, transparent 6px, transparent 12px)',
-              opacity: 0.3,
-            }}
-          />
-
-          {/* Steps */}
-          <div className="space-y-12">
-            {steps.map((step) => (
-              <div key={`${activeTab}-${step.num}`} className="relative flex gap-5 sm:gap-6">
-                {/* Number Circle */}
-                <div
-                  className="relative z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm sm:text-base"
-                  style={{
-                    backgroundColor: '#FF7A45',
-                    color: '#FFFFFF',
-                    boxShadow: '0 0 0 4px #FFF9F0, 0 0 12px rgba(255,122,69,0.3)',
-                  }}
-                >
-                  {step.num}
-                </div>
-
-                {/* Content */}
-                <div className="flex-1 pt-1">
-                  <h4
-                    className="text-lg sm:text-xl font-bold mb-3"
-                    style={{ color: '#1A1A1A' }}
-                  >
-                    {step.title}
-                  </h4>
-
-                  {/* Step Image */}
-                  <div
-                    className="rounded-2xl overflow-hidden mb-4"
-                    style={{
-                      maxWidth: '280px',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.06)',
-                    }}
-                  >
-                    <img
-                      src={step.image}
-                      alt={step.title}
-                      className="w-full h-auto object-cover"
-                      style={{ aspectRatio: '3/4' }}
-                    />
-                  </div>
-
-                  {/* Description */}
-                  <p
-                    className="text-sm sm:text-base leading-relaxed"
-                    style={{ color: '#4D4D4D', lineHeight: 1.85 }}
-                  >
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
+            {flows.map((flow) => (
+              <button
+                key={flow.id}
+                id={`flow-tab-${flow.id}`}
+                role="tab"
+                aria-selected={activeTab === flow.id}
+                aria-controls={`flow-panel-${flow.id}`}
+                onClick={() => setActiveTab(flow.id)}
+                className="relative flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-300"
+                style={{
+                  color: activeTab === flow.id ? '#FFFFFF' : '#4D4D4D',
+                }}
+              >
+                {activeTab === flow.id && (
+                  <span
+                    className="absolute inset-0 rounded-full"
+                    style={{ backgroundColor: '#FF7A45' }}
+                  />
+                )}
+                <flow.icon className="w-4 h-4 relative z-10" />
+                <span className="relative z-10">{flow.label}</span>
+              </button>
             ))}
           </div>
         </div>
+
+        {/*
+          两条流程都进 DOM：之前只渲染当前 Tab，整条「我是需求方」流程
+          在预渲染 HTML 里不存在。
+        */}
+        {flows.map((flow) => {
+          const isActive = activeTab === flow.id
+          return (
+            <div
+              key={flow.id}
+              id={`flow-panel-${flow.id}`}
+              role="tabpanel"
+              aria-labelledby={`flow-tab-${flow.id}`}
+              aria-hidden={!isActive}
+              className={isActive ? 'relative' : 'hidden'}
+            >
+              {/* Vertical dashed line */}
+              <div
+                className="absolute left-5 sm:left-6 top-8 bottom-8 w-px"
+                style={{
+                  backgroundImage: 'repeating-linear-gradient(to bottom, #FF7A45 0, #FF7A45 6px, transparent 6px, transparent 12px)',
+                  opacity: 0.3,
+                }}
+              />
+
+              {/* Steps */}
+              <div className="space-y-12">
+                {flow.steps.map((step) => (
+                  <div key={`${flow.id}-${step.num}`} className="relative flex gap-5 sm:gap-6">
+                    {/* Number Circle */}
+                    <div
+                      className="relative z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm sm:text-base"
+                      style={{
+                        backgroundColor: '#FF7A45',
+                        color: '#FFFFFF',
+                        boxShadow: '0 0 0 4px #FFF9F0, 0 0 12px rgba(255,122,69,0.3)',
+                      }}
+                    >
+                      {step.num}
+                    </div>
+
+                    {/* Content */}
+                    <div className="flex-1 pt-1">
+                      <h3
+                        className="text-lg sm:text-xl font-bold mb-3"
+                        style={{ color: '#1A1A1A' }}
+                      >
+                        {step.title}
+                      </h3>
+
+                      {/* Step Image */}
+                      <div
+                        className="rounded-2xl overflow-hidden mb-4"
+                        style={{
+                          maxWidth: '280px',
+                          boxShadow: '0 8px 24px rgba(0,0,0,0.06)',
+                        }}
+                      >
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          className="w-full h-auto object-cover"
+                          style={{ aspectRatio: '3/4' }}
+                        />
+                      </div>
+
+                      {/* Description */}
+                      <p
+                        className="text-sm sm:text-base leading-relaxed"
+                        style={{ color: '#4D4D4D', lineHeight: 1.85 }}
+                      >
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

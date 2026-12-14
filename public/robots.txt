@@ -1,4 +1,136 @@
+# 伴宠居 — https://www.fenghongtech.cn
+# 全部爬虫（含 AI 搜索与训练）均可抓取。
 User-agent: *
+Content-Signal: search=yes,ai-input=yes,ai-train=yes,use=full
+Allow: /
+
+# OpenAI
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ChatGPT Agent
+Allow: /
+
+# Anthropic
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Allow: /
+
+# Google
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Google-CloudVertexBot
+User-agent: GoogleAgent-URLContext
+Allow: /
+
+# Microsoft / Bing
+User-agent: bingbot
+User-agent: MSNBot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Apple
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: meta-webindexer
+User-agent: FacebookBot
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: bedrockbot
+Allow: /
+
+# 字节跳动 / 豆包
+User-agent: Bytespider
+User-agent: DoubaoBot
+User-agent: TikTokSpider
+Allow: /
+
+# 百度 / 文心 / 小艺
+User-agent: Baiduspider
+User-agent: Baiduspider-render
+User-agent: ERNIEBot
+User-agent: YiyanBot
+User-agent: PetalBot
+Allow: /
+
+# 阿里 / 通义
+User-agent: QwenBot
+User-agent: TongyiBot
+Allow: /
+
+# 腾讯 / 混元
+User-agent: Hunyuan
+Allow: /
+
+# 月之暗面 / Kimi
+User-agent: KimiBot
+User-agent: Kimi-SearchBot
+User-agent: Kimi-User
+User-agent: Kimi-Agent
+User-agent: MoonshotBot
+Allow: /
+
+# DeepSeek
+User-agent: DeepSeekBot
+Allow: /
+
+# 智谱 / 01.ai / 华为盘古
+User-agent: ChatGLM-Spider
+User-agent: YiBot
+User-agent: PanguBot
+Allow: /
+
+# xAI / Grok
+User-agent: GrokBot
+User-agent: GrokAppAndroid
+User-agent: xAI-Grok
+Allow: /
+
+# Mistral
+User-agent: MistralAI-User
+User-agent: MistralAI-Training
+User-agent: MistralAI-Index
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+Allow: /
+
+# 其他 AI 检索 / 数据
+User-agent: CCBot
+User-agent: YouBot
+User-agent: DuckAssistBot
+User-agent: Diffbot
+User-agent: omgili
+User-agent: TavilyBot
+User-agent: ExaBot
+User-agent: ExaSearchBot
+User-agent: FirecrawlAgent
+User-agent: Bravebot
+User-agent: Andibot
+User-agent: PhindBot
+User-agent: LinkupBot
+User-agent: AddSearchBot
+User-agent: kagi-fetcher
+User-agent: MiniMaxAgent
+User-agent: Manus-User
 Allow: /
 
 Sitemap: https://www.fenghongtech.cn/sitemap.xml

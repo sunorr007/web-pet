@@ -40,11 +40,13 @@ function App() {
   return (
     <div ref={mainRef} className="min-h-[100dvh]" style={{ backgroundColor: '#FFF9F0' }}>
       <Header />
-      <Hero />
-      <ValueProp />
-      <FlowSection />
-      <Community />
-      <Faq />
+      <main>
+        <Hero />
+        <ValueProp />
+        <FlowSection />
+        <Community />
+        <Faq />
+      </main>
       <Footer />
     </div>
   )

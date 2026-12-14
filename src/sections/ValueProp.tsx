@@ -45,7 +45,6 @@ const tabs = [
 
 export default function ValueProp() {
   const [activeTab, setActiveTab] = useState('local')
-  const activeData = tabs.find((t) => t.id === activeTab) || tabs[0]
 
   return (
     <section
@@ -75,10 +74,16 @@ export default function ValueProp() {
           <div
             className="inline-flex rounded-full p-1.5"
             style={{ backgroundColor: '#FFF5EE' }}
+            role="tablist"
+            aria-label="三大核心优势"
           >
             {tabs.map((tab) => (
               <button
                 key={tab.id}
+                id={`value-tab-${tab.id}`}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`value-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className="relative flex items-center gap-2 px-5 sm:px-8 py-3 rounded-full text-sm sm:text-base font-medium transition-all duration-300"
                 style={{
@@ -98,65 +103,85 @@ export default function ValueProp() {
           </div>
         </div>
 
-        {/* Tab Content — removed key={activeTab} and scroll-reveal, using CSS fade instead */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center transition-opacity duration-300">
-          {/* Image */}
-          <div className="relative mx-auto lg:mx-0" style={{ maxWidth: '420px' }}>
+        {/*
+          三个面板全部渲染进 DOM，非激活的只做 display:none。
+          之前只渲染 activeTab，导致另外两个卖点的整段文案在预渲染 HTML 里
+          完全不存在，爬虫和 AI 只能看到三分之一的内容。
+        */}
+        {tabs.map((tab) => {
+          const isActive = activeTab === tab.id
+          return (
             <div
-              className="rounded-3xl overflow-hidden"
-              style={{
-                boxShadow: '0 16px 48px rgba(43,30,22,0.1)',
-              }}
+              key={tab.id}
+              id={`value-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`value-tab-${tab.id}`}
+              aria-hidden={!isActive}
+              className={
+                isActive
+                  ? 'grid lg:grid-cols-2 gap-10 lg:gap-16 items-center transition-opacity duration-300'
+                  : 'hidden'
+              }
             >
-              <img
-                src={activeData.image}
-                alt={activeData.title}
-                className="w-full h-auto object-cover"
-                style={{ aspectRatio: '1/1' }}
-              />
-            </div>
-          </div>
-
-          {/* Text Content */}
-          <div>
-            <h3
-              className="text-2xl sm:text-3xl font-bold mb-4"
-              style={{ color: '#1A1A1A', letterSpacing: '-0.02em' }}
-            >
-              {activeData.title}
-            </h3>
-            <p
-              className="text-base mb-8"
-              style={{ color: '#4D4D4D', lineHeight: 1.85 }}
-            >
-              {activeData.desc}
-            </p>
-
-            {/* Points */}
-            <div className="space-y-4">
-              {activeData.points.map((point, i) => (
+              {/* Image */}
+              <div className="relative mx-auto lg:mx-0" style={{ maxWidth: '420px' }}>
                 <div
-                  key={i}
-                  className="flex items-start gap-4 p-4 rounded-2xl"
+                  className="rounded-3xl overflow-hidden"
                   style={{
-                    backgroundColor: '#FFF9F0',
-                    border: '1px solid rgba(255,122,69,0.08)',
+                    boxShadow: '0 16px 48px rgba(43,30,22,0.1)',
                   }}
                 >
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: 'rgba(255,122,69,0.1)' }}
-                  >
-                    <point.icon className="w-5 h-5" style={{ color: '#FF7A45' }} />
-                  </div>
-                  <p className="text-sm sm:text-base pt-1.5" style={{ color: '#1A1A1A' }}>
-                    {point.text}
-                  </p>
+                  <img
+                    src={tab.image}
+                    alt={tab.title}
+                    className="w-full h-auto object-cover"
+                    style={{ aspectRatio: '1/1' }}
+                  />
                 </div>
-              ))}
+              </div>
+
+              {/* Text Content */}
+              <div>
+                <h3
+                  className="text-2xl sm:text-3xl font-bold mb-4"
+                  style={{ color: '#1A1A1A', letterSpacing: '-0.02em' }}
+                >
+                  {tab.title}
+                </h3>
+                <p
+                  className="text-base mb-8"
+                  style={{ color: '#4D4D4D', lineHeight: 1.85 }}
+                >
+                  {tab.desc}
+                </p>
+
+                {/* Points */}
+                <div className="space-y-4">
+                  {tab.points.map((point, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-4 p-4 rounded-2xl"
+                      style={{
+                        backgroundColor: '#FFF9F0',
+                        border: '1px solid rgba(255,122,69,0.08)',
+                      }}
+                    >
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                        style={{ backgroundColor: 'rgba(255,122,69,0.1)' }}
+                      >
+                        <point.icon className="w-5 h-5" style={{ color: '#FF7A45' }} />
+                      </div>
+                      <p className="text-sm sm:text-base pt-1.5" style={{ color: '#1A1A1A' }}>
+                        {point.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          )
+        })}
       </div>
     </section>
   )

@@ -1,0 +1,39 @@
+# 伴宠居 / Banchongju
+
+> 同城宠物互助平台：宠主发布寄养、上门喂养、上门遛狗的需求，附近的宠友接单提供服务。免费入驻，不收入驻费、年费或平台服务费，服务价格由服务者自己定。
+> A neighbourhood pet-care mutual-aid platform: owners post boarding, home-feeding or dog-walking needs, and nearby pet lovers take the jobs. Free to join; providers set their own prices.
+
+Base URL: https://www.fenghongtech.cn/
+
+## 产品 / Product
+
+- [伴宠居首页](https://www.fenghongtech.cn/)：平台介绍、三大核心优势、两种使用流程、常见问题。
+- 宠物寄养：宠物在服务者家中短期生活，按时喂食、遛弯、陪玩。
+- 上门喂养：服务者上门换粮换水、清理猫砂、陪猫咪互动。
+- 上门遛狗：服务者按约定时间上门遛狗。
+- 服务形态：微信小程序。扫码入口在首页「社区」区块，也可以通过邮箱联系。
+
+## 关键事实 / Key facts
+
+- 模式：同城互助，基于地理位置匹配附近的服务者与需求者。
+- 费用：入驻免费；平台不收入驻费、年费或服务费；具体服务价格由服务者自行设定。
+- 交易：在小程序内下单与付款，付款后可获取对方联系方式。
+- 评价：服务完成后双方可互相评价，评价对其他用户可见。
+- 覆盖范围：以同城为主，目前以北京为起点。
+- 运营主体：北京烽鸿科技有限责任公司。
+- 备案：京ICP备2026016290号-2；京公网安备11011502040840号。
+
+## 页面 / Pages
+
+- [三大核心优势](https://www.fenghongtech.cn/#value)：同城速连、免费入驻、有爱社区。
+- [使用指南](https://www.fenghongtech.cn/#flow)：我是服务方 / 我是需求方两条五步流程。
+- [社区](https://www.fenghongtech.cn/#community)：小程序入口与用户反馈。
+- [常见问题](https://www.fenghongtech.cn/#faq)：寄养、上门喂养、收费与安全。
+
+## 联系 / Contact
+
+- 邮箱：banchongju@fenghongtech.cn
+- 隐私政策：https://privacy.fenghongtech.cn/
+- 产品矩阵：clicktap（Android 自动化）、御流 ClearDeck（Android 网络防火墙）、FamilyGM（街机/NES 模拟器）、戏精闹钟 Wake Loop（Android 闹钟）。
+
+Last updated: 2026-12-14

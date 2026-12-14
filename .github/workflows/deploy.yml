@@ -36,6 +36,18 @@ jobs:
       - name: Build
         run: npm run build:deploy
 
+      # 构建产物里已有 sitemap-pages.xml，URL 在这里就能确定；提交失败不影响发布。
+      - name: Submit to IndexNow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+
+      - name: Submit to Baidu
+        if: ${{ secrets.BAIDU_PUSH_TOKEN != '' }}
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: node scripts/baidu-push.mjs --limit 10
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

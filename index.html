@@ -16,6 +16,7 @@
     <meta property="og:image" content="https://www.fenghongtech.cn/og-cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="伴宠居 - 有爱有闲，共护萌宠" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="伴宠居 - 有爱有闲，共护萌宠 | 同城宠物互助平台" />
@@ -23,13 +24,13 @@
     <meta name="twitter:image" content="https://www.fenghongtech.cn/og-cover.png" />
     <meta name="theme-color" content="#FFF9F0" />
     <link rel="canonical" href="https://www.fenghongtech.cn/" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="baidu-site-verification" content="codeva-ZQwfzeLNqJ" />
     <!--
       结构化数据。
       Organization + WebSite 让搜索引擎与 AI 抓取器知道品牌名、官网与联系邮箱；
-      Service 声明三类真实在售服务。刻意不做 LocalBusiness —— 没有可公开的
-      门店地址与营业时间，编造会招来真实性审核问题。
+      Service 声明三类真实在售服务；HowTo 描述需求方的五步使用流程（正文可见）。
+      刻意不做 LocalBusiness —— 没有可公开的门店地址与营业时间，编造会招来真实性审核问题。
     -->
     <script type="application/ld+json">
       {
@@ -39,16 +40,36 @@
             "@type": "Organization",
             "@id": "https://www.fenghongtech.cn/#organization",
             "name": "伴宠居",
+            "alternateName": "伴宠居 · 同城宠物互助",
+            "legalName": "北京烽鸿科技有限责任公司",
             "url": "https://www.fenghongtech.cn/",
             "logo": "https://www.fenghongtech.cn/logo.png",
             "email": "banchongju@fenghongtech.cn",
             "description": "伴宠居是同城宠物互助服务平台，提供宠物寄养、上门喂养、上门喂猫、上门遛狗等服务。",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "CN",
+              "addressRegion": "北京市",
+              "addressLocality": "北京"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "北京"
+            },
+            "knowsAbout": ["宠物寄养", "上门喂养", "上门遛猫", "上门遛狗", "宠物临时托管", "同城宠物互助"],
             "contactPoint": {
               "@type": "ContactPoint",
               "email": "banchongju@fenghongtech.cn",
               "contactType": "customer support",
               "availableLanguage": "zh-CN"
-            }
+            },
+            "sameAs": [
+              "https://clicktap.fenghongtech.cn/",
+              "https://cleardeck.fenghongtech.cn/",
+              "https://familygm.fenghongtech.cn/",
+              "https://wakeloop.fenghongtech.cn/",
+              "https://github.com/sunorr007"
+            ]
           },
           {
             "@type": "WebSite",
@@ -59,25 +80,79 @@
             "publisher": { "@id": "https://www.fenghongtech.cn/#organization" }
           },
           {
+            "@type": "WebPage",
+            "@id": "https://www.fenghongtech.cn/#webpage",
+            "url": "https://www.fenghongtech.cn/",
+            "name": "伴宠居 - 有爱有闲，共护萌宠 | 同城宠物互助平台",
+            "inLanguage": "zh-CN",
+            "isPartOf": { "@id": "https://www.fenghongtech.cn/#website" },
+            "about": { "@id": "https://www.fenghongtech.cn/#organization" }
+          },
+          {
             "@type": "Service",
             "name": "宠物寄养",
             "serviceType": "宠物寄养",
+            "description": "出差或旅行时，把宠物托付给同城有经验的宠友，家庭式照护，按时喂食、遛弯、陪玩。",
             "provider": { "@id": "https://www.fenghongtech.cn/#organization" },
+            "areaServed": { "@type": "City", "name": "北京" },
             "url": "https://www.fenghongtech.cn/#flow"
           },
           {
             "@type": "Service",
             "name": "上门喂养",
             "serviceType": "上门喂养",
+            "description": "服务者上门换粮换水、清理猫砂、陪猫咪互动，适合不希望宠物换环境的家庭。",
             "provider": { "@id": "https://www.fenghongtech.cn/#organization" },
+            "areaServed": { "@type": "City", "name": "北京" },
             "url": "https://www.fenghongtech.cn/#flow"
           },
           {
             "@type": "Service",
             "name": "上门遛狗",
             "serviceType": "上门遛狗",
+            "description": "服务者按约定时间上门遛狗，适合白天不在家或行动不便的宠主。",
             "provider": { "@id": "https://www.fenghongtech.cn/#organization" },
+            "areaServed": { "@type": "City", "name": "北京" },
             "url": "https://www.fenghongtech.cn/#flow"
+          },
+          {
+            "@type": "HowTo",
+            "name": "如何在伴宠居发布宠物寄养或上门喂养需求",
+            "description": "在伴宠居小程序里发布需求，找到同城服务者并完成一次宠物照护。",
+            "inLanguage": "zh-CN",
+            "totalTime": "PT5M",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "发布你的需求",
+                "text": "打开伴宠居，选择「发布需求」，填写宠物信息、寄养或上门喂养的时间与特殊要求。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "等待爱心接单",
+                "text": "附近的服务者会看到请求并接单，可以查看对方的资料、服务经验和用户评价后再选择。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "安全便捷付款",
+                "text": "在小程序内完成付款，付款成功后即可获取服务者的联系方式。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "享受贴心服务",
+                "text": "服务者按约定提供寄养或上门喂养：换粮换水、清理猫砂、遛弯、陪玩。"
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "name": "确认完成，互相评价",
+                "text": "服务完成后在小程序内确认，服务者收到款项，双方可以互相留下评价。"
+              }
+            ]
           }
         ]
       }

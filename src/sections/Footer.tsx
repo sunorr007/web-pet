@@ -26,16 +26,18 @@ export default function Footer() {
           {/* Links */}
           <div className="flex items-center gap-4">
             <a
-              href="#"
+              href="/terms/"
               className="text-sm transition-colors hover:text-[#FF7A45]"
               style={{ color: '#8C8C8C' }}
             >
               服务协议
             </a>
             <a
-              href="#"
+              href="https://privacy.fenghongtech.cn/"
               className="text-sm transition-colors hover:text-[#FF7A45]"
               style={{ color: '#8C8C8C' }}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               隐私政策
             </a>
@@ -86,6 +88,42 @@ export default function Footer() {
               <span>京公网安备11011502040840号</span>
             </a>
           </div>
+
+          {/* 产品矩阵：同一家公司的五个站互链，帮助搜索与 AI 确认实体关系 */}
+          <p className="text-xs text-center" style={{ color: '#666666' }}>
+            北京烽鸿科技出品 ·{' '}
+            <a
+              href="https://clicktap.fenghongtech.cn/"
+              className="transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              clicktap
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://cleardeck.fenghongtech.cn/"
+              className="transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              御流 ClearDeck
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://familygm.fenghongtech.cn/"
+              className="transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              FamilyGM
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://wakeloop.fenghongtech.cn/"
+              className="transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              戏精闹钟
+            </a>
+          </p>
         </div>
       </div>
     </footer>

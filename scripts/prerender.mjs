@@ -144,7 +144,15 @@ try {
 await writeFile(join(DIST, 'index.html'), html, 'utf8')
 
 // 自检：正文没进 HTML 就说明预渲染没成功，构建必须失败而不是悄悄产出空壳。
-const mustContain = ['有爱有闲，共护萌宠', '伴宠居是什么']
+// 后三条是被 Tab 藏起来的内容 —— 它们现在必须渲染进 DOM，否则又退回「爬虫
+// 只能读到三分之一正文」的老问题。
+const mustContain = [
+  '有爱有闲，共护萌宠',
+  '伴宠居是什么',
+  '我是需求方',
+  '免费入驻，不交任何入驻费用',
+  '有爱社区，温暖互助还能赚零花钱',
+]
 const missing = mustContain.filter((text) => !html.includes(text))
 if (missing.length > 0) {
   console.error(`[prerender] 失败：HTML 中缺少预期文本 ${missing.join('、')}`)
