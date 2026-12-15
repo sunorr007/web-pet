@@ -36,6 +36,11 @@ if (title.length < 10 || title.length > 70) fail(`title 长度 ${title.length}`)
 const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
 if (desc.length < 40) fail(`description 过短（${desc.length}）`);
 
+const dateUpdate = html.match(/<meta name="dateUpdate" content="([^"]*)"/)?.[1] ?? '';
+if (!/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})?$/.test(dateUpdate)) {
+  fail(`dateUpdate 缺失或格式不正确：${dateUpdate || '(缺失)'}`);
+}
+
 for (const key of ['og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:url']) {
   if (!html.includes(`property="${key}"`)) fail(`缺少 ${key}`);
 }
