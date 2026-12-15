@@ -41,16 +41,8 @@ jobs:
         continue-on-error: true
         run: node scripts/indexnow.mjs
 
-      - name: Submit to Baidu
-        continue-on-error: true
-        env:
-          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
-        run: |
-          if [ -n "$BAIDU_PUSH_TOKEN" ]; then
-            node scripts/baidu-push.mjs --limit 10
-          else
-            echo "skip: BAIDU_PUSH_TOKEN 未配置"
-          fi
+      # 百度普通收录统一由 Operation/Web/scripts/baidu-push.mjs 推送，
+      # 避免和本地集中脚本重复消耗每日配额。
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
