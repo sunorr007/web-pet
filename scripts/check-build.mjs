@@ -21,13 +21,30 @@ if (!existsSync(INDEX)) {
 
 const html = readFileSync(INDEX, 'utf8');
 
+const robotsContents = (text) =>
+  [...text.matchAll(/<meta\b[^>]*>/gi)]
+    .map((m) => m[0])
+    .filter((tag) => /\bname\s*=\s*["']robots["']/i.test(tag))
+    .map((tag) => /\bcontent\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1] ?? '');
+const robotsTokens = (content) =>
+  content
+    .toLowerCase()
+    .split(',')
+    .map((token) => token.trim())
+    .filter(Boolean);
+
 /* ── head ───────────────────────────────────────────────────── */
 const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 if (canonical !== `${SITE}/`) fail(`canonical 不正确：${canonical ?? '(缺失)'}`);
 
-const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
-if (!robots.includes('index') || !robots.includes('max-image-preview:large')) {
-  fail(`robots meta 不完整：${robots}`);
+const robotsMetas = robotsContents(html);
+if (robotsMetas.length !== 1) {
+  fail(`robots meta 数量为 ${robotsMetas.length}，应为 1`);
+} else {
+  const tokens = robotsTokens(robotsMetas[0]);
+  if (!tokens.includes('index') || tokens.includes('noindex') || !tokens.includes('max-image-preview:large')) {
+    fail(`robots meta 不完整：${robotsMetas[0]}`);
+  }
 }
 
 const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? '';
@@ -91,7 +108,31 @@ else {
 }
 
 if (!existsSync('dist/sitemap-pages.xml')) fail('缺少 dist/sitemap-pages.xml');
-if (!existsSync('dist/terms/index.html')) fail('缺少服务协议页 /terms/');
+else {
+  const sitemap = readFileSync('dist/sitemap-pages.xml', 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+  if (!locs.includes(`${SITE}/`)) fail('sitemap-pages.xml 缺少首页');
+  if (locs.some((loc) => loc.includes('/terms/'))) fail('sitemap-pages.xml 不应收录 noindex 的 /terms/');
+}
+
+if (!existsSync('dist/terms/index.html')) {
+  fail('缺少服务协议页 /terms/');
+} else {
+  const terms = readFileSync('dist/terms/index.html', 'utf8');
+  const metas = robotsContents(terms);
+  if (metas.length !== 1 || !robotsTokens(metas[0]).includes('noindex')) {
+    fail('/terms/ 是草案页，必须保持恰好一个 noindex robots meta');
+  }
+}
+
+if (!existsSync('dist/404.html')) {
+  fail('缺少 dist/404.html');
+} else {
+  const metas = robotsContents(readFileSync('dist/404.html', 'utf8'));
+  if (metas.length !== 1 || !robotsTokens(metas[0]).includes('noindex')) {
+    fail('404.html 必须且只能有一个 noindex robots meta');
+  }
+}
 
 /* ── 资源体积 ───────────────────────────────────────────────── */
 if (!existsSync('dist/og-cover.png')) fail('缺少 dist/og-cover.png');
