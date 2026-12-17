@@ -25,6 +25,11 @@ Base URL: https://www.fenghongtech.cn/
 
 ## 页面 / Pages
 
+- [宠物寄养](https://www.fenghongtech.cn/pet-boarding/)：家庭式宠物寄养、猫咪寄养、狗狗寄养、临时托管、北京宠物寄养与价格说明。
+- [上门喂猫](https://www.fenghongtech.cn/cat-feeding/)：猫咪上门喂养、换粮换水、清理猫砂、上门喂猫服务流程与收费。
+- [上门遛狗](https://www.fenghongtech.cn/dog-walking/)：同城上门遛狗、代遛狗、上门遛狗收费与注意事项。
+- [宠物寄养平台](https://www.fenghongtech.cn/pet-sitter-platform/)：同城宠物互助平台、平台怎么运作、费用与覆盖范围。
+- [宠物服务兼职](https://www.fenghongtech.cn/pet-service-partner/)：宠物兼职接单、上门喂猫接单平台、遛狗兼职与成为服务方流程。
 - [三大核心优势](https://www.fenghongtech.cn/#value)：同城速连、免费入驻、有爱社区。
 - [使用指南](https://www.fenghongtech.cn/#flow)：我是服务方 / 我是需求方两条五步流程。
 - [社区](https://www.fenghongtech.cn/#community)：小程序入口与用户反馈。
@@ -36,4 +41,4 @@ Base URL: https://www.fenghongtech.cn/
 - 隐私政策：https://privacy.fenghongtech.cn/
 - 产品矩阵：clicktap（Android 自动化）、御流 ClearDeck（Android 网络防火墙）、FamilyGM（街机/NES 模拟器）、戏精闹钟 Wake Loop（Android 闹钟）。
 
-Last updated: 2026-12-14
+Last updated: 2026-12-17

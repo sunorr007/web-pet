@@ -1,30 +1,30 @@
 /**
- * 把 dist/ 里那张空壳 SPA 页面渲染成真正的静态 HTML。
+ * 把 dist/ 里的多个空壳 HTML 入口渲染成真正的静态 HTML（多页预渲染）。
  *
  * 为什么需要它：这个站点是纯客户端渲染的，`<div id="root"></div>` 在 HTML 里
  * 是空的。Googlebot 会执行 JS，但百度几乎不执行，LLM 抓取器（GPTBot、
- * Bytespider、PerplexityBot 等）一律不执行 —— 对它们来说这个页面只有标题和
+ * Bytespider、PerplexityBot 等）一律不执行 —— 对它们来说页面只有标题和
  * 描述。预渲染把真实正文写进 HTML，让所有抓取器都能读到内容，然后再由 React
  * 在浏览器里接管。
  *
- * 实现方式是「起一个静态服务 → 无头浏览器打开 → 滚一遍触发 ScrollTrigger 的
- * 揭示动画 → 把渲染后的 DOM 序列化回 dist/index.html」。用快照而不是 SSR，
- * 是因为页面依赖 GSAP 与滚动位置，快照能拿到动画最终态而不必改造组件。
+ * 实现方式是「起一个静态服务 → 无头浏览器逐个路由打开 → 滚一遍触发
+ * ScrollTrigger 的揭示动画 → 把渲染后的 DOM 序列化回 dist/<route>/index.html」。
+ * 用快照而不是 SSR，是因为页面依赖 GSAP 与滚动位置，快照能拿到动画最终态
+ * 而不必改造组件。
  *
  * 取舍：main.tsx 用的是 createRoot 而不是 hydrateRoot，所以浏览器接管时 React
  * 会整棵替换预渲染的 DOM，首帧有一次重绘。这是有意为之 —— 预渲染服务的是抓取
- * 器，不是追求零闪烁；改成 hydrateRoot 反而会因为内联的 GSAP 样式与 React 的
- * 预期不一致而报警。
+ * 器，不是追求零闪烁。
  */
 import { execFileSync } from 'node:child_process'
 import { createServer } from 'node:http'
-import { readFile, stat, writeFile } from 'node:fs/promises'
-import { extname, join, normalize, resolve, sep } from 'node:path'
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path'
 import puppeteer from 'puppeteer'
+import { PAGES, SITE } from './site-pages.mjs'
 
 const ROOT = process.cwd()
 const DIST = resolve(ROOT, 'dist')
-const SITE = 'https://www.fenghongtech.cn'
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -84,80 +84,90 @@ function lastCommitDate() {
 
 async function writeSitemapPages() {
   const lastmod = lastCommitDate()
+  const urls = PAGES.map(
+    (page) =>
+      `  <url>\n    <loc>${SITE}${page.path}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`,
+  ).join('\n')
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE}/</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
-  </url>
+${urls}
 </urlset>
 `
   await writeFile(join(DIST, 'sitemap-pages.xml'), xml, 'utf8')
-  console.log(`[prerender] sitemap-pages.xml 写入 dist/（lastmod=${lastmod || '省略'}）`)
+  console.log(`[prerender] sitemap-pages.xml 写入 dist/（${PAGES.length} 个 URL，lastmod=${lastmod || '省略'}）`)
 }
 
 const server = await startServer()
 const { port } = server.address()
-const url = `http://127.0.0.1:${port}/`
-console.log(`[prerender] 本地预览 ${url}`)
+console.log(`[prerender] 本地预览 http://127.0.0.1:${port}/`)
 
 const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--disable-setuid-sandbox'],
 })
 
-let html
+const failures = []
+
 try {
-  const page = await browser.newPage()
-  await page.setViewport({ width: 1280, height: 900 })
+  for (const route of PAGES) {
+    const page = await browser.newPage()
+    await page.setViewport({ width: 1280, height: 900 })
 
-  const pageErrors = []
-  page.on('pageerror', (err) => pageErrors.push(err.message))
+    const pageErrors = []
+    page.on('pageerror', (err) => pageErrors.push(err.message))
 
-  await page.goto(url, { waitUntil: 'networkidle0', timeout: 90_000 })
+    const url = `http://127.0.0.1:${port}${route.path}`
+    try {
+      await page.goto(url, { waitUntil: 'networkidle0', timeout: 90_000 })
 
-  // 等字体就位，否则快照里的中文可能还是回退字体宽度。
-  await page.evaluate(() => document.fonts?.ready)
+      // 等字体就位，否则快照里的中文可能还是回退字体宽度。
+      await page.evaluate(() => document.fonts?.ready)
 
-  // 滚一遍，让 ScrollTrigger 把滚动揭示的元素推进到最终态（否则快照里会是
-  // opacity:0，抓取器读到的是「内容存在但不可见」）。
-  await page.evaluate(async () => {
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-    const targets = [...document.querySelectorAll('.scroll-reveal, section')]
-    for (const el of targets) {
-      el.scrollIntoView({ block: 'center', behavior: 'instant' })
-      await sleep(80)
+      // 滚一遍，让 ScrollTrigger 把滚动揭示的元素推进到最终态（否则快照里会是
+      // opacity:0，抓取器读到的是「内容存在但不可见」）。
+      await page.evaluate(async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+        const targets = [...document.querySelectorAll('.scroll-reveal, section')]
+        for (const el of targets) {
+          el.scrollIntoView({ block: 'center', behavior: 'instant' })
+          await sleep(80)
+        }
+        window.scrollTo(0, 0)
+        await sleep(600)
+      })
+
+      const html = await page.content()
+
+      if (pageErrors.length > 0) {
+        console.warn(`[prerender] ${route.path} 页面运行期报错：`)
+        for (const message of pageErrors) console.warn(`  - ${message}`)
+      }
+
+      // 自检：正文没进 HTML 就说明预渲染没成功，构建必须失败而不是悄悄产出空壳。
+      const missing = route.mustContain.filter((text) => !html.includes(text))
+      if (missing.length > 0) {
+        failures.push(`${route.path} 缺少预期文本：${missing.join('、')}`)
+      }
+
+      const outFile = join(DIST, route.out)
+      await mkdir(dirname(outFile), { recursive: true })
+      await writeFile(outFile, html, 'utf8')
+      console.log(`[prerender] ${route.path} → dist/${route.out} ${(html.length / 1024).toFixed(1)} KB`)
+    } catch (err) {
+      failures.push(`${route.path} 预渲染失败：${err instanceof Error ? err.message : String(err)}`)
+    } finally {
+      await page.close()
     }
-    window.scrollTo(0, 0)
-    await sleep(600)
-  })
-
-  html = await page.content()
-
-  if (pageErrors.length > 0) {
-    console.warn('[prerender] 页面运行期报错：')
-    for (const message of pageErrors) console.warn(`  - ${message}`)
   }
 } finally {
   await browser.close()
   server.close()
 }
 
-await writeFile(join(DIST, 'index.html'), html, 'utf8')
-
-// 自检：正文没进 HTML 就说明预渲染没成功，构建必须失败而不是悄悄产出空壳。
-// 后三条是被 Tab 藏起来的内容 —— 它们现在必须渲染进 DOM，否则又退回「爬虫
-// 只能读到三分之一正文」的老问题。
-const mustContain = [
-  '有爱有闲，共护萌宠',
-  '伴宠居是什么',
-  '我是需求方',
-  '免费入驻，不交任何入驻费用',
-  '有爱社区，温暖互助还能赚零花钱',
-]
-const missing = mustContain.filter((text) => !html.includes(text))
-if (missing.length > 0) {
-  console.error(`[prerender] 失败：HTML 中缺少预期文本 ${missing.join('、')}`)
+if (failures.length > 0) {
+  console.error('[prerender] 失败：')
+  for (const failure of failures) console.error(`  - ${failure}`)
   process.exit(1)
 }
 
 await writeSitemapPages()
-console.log(`[prerender] 完成：dist/index.html ${(html.length / 1024).toFixed(1)} KB`)
+console.log(`[prerender] 完成：${PAGES.length} 个页面`)

@@ -24,7 +24,42 @@ export default function Footer() {
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="/pet-boarding/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              宠物寄养
+            </a>
+            <a
+              href="/cat-feeding/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              上门喂猫
+            </a>
+            <a
+              href="/dog-walking/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              上门遛狗
+            </a>
+            <a
+              href="/pet-sitter-platform/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              宠物寄养平台
+            </a>
+            <a
+              href="/pet-service-partner/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              宠物兼职
+            </a>
             <a
               href="/terms/"
               className="text-sm transition-colors hover:text-[#FF7A45]"

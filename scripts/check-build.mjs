@@ -1,25 +1,18 @@
 #!/usr/bin/env node
 /**
- * 构建时 SEO 自检（Vite + React 单页 + 预渲染产物）。
+ * 构建时 SEO 自检（Vite + React 多页 + 预渲染产物）。
  *
  * 跑在 `npm run build:deploy` 的 prerender 之后：检查的是真正会被爬虫读到的
- * dist/index.html，而不是源码里的空壳 index.html。
+ * dist/<route>/index.html，而不是源码里的空壳 HTML。
  *
  *   node scripts/check-build.mjs
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { PAGES, SITE } from './site-pages.mjs';
 
-const SITE = 'https://www.fenghongtech.cn';
-const INDEX = 'dist/index.html';
 const problems = [];
 const fail = (message) => problems.push(message);
-
-if (!existsSync(INDEX)) {
-  console.error('[check-build] 缺少 dist/index.html，先跑 npm run build:deploy');
-  process.exit(1);
-}
-
-const html = readFileSync(INDEX, 'utf8');
 
 const robotsContents = (text) =>
   [...text.matchAll(/<meta\b[^>]*>/gi)]
@@ -33,60 +26,103 @@ const robotsTokens = (content) =>
     .map((token) => token.trim())
     .filter(Boolean);
 
-/* ── head ───────────────────────────────────────────────────── */
-const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-if (canonical !== `${SITE}/`) fail(`canonical 不正确：${canonical ?? '(缺失)'}`);
+if (!existsSync('dist/index.html')) {
+  console.error('[check-build] 缺少 dist/index.html，先跑 npm run build:deploy');
+  process.exit(1);
+}
 
-const robotsMetas = robotsContents(html);
-if (robotsMetas.length !== 1) {
-  fail(`robots meta 数量为 ${robotsMetas.length}，应为 1`);
-} else {
-  const tokens = robotsTokens(robotsMetas[0]);
-  if (!tokens.includes('index') || tokens.includes('noindex') || !tokens.includes('max-image-preview:large')) {
-    fail(`robots meta 不完整：${robotsMetas[0]}`);
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+
+for (const page of PAGES) {
+  const file = join('dist', page.out);
+  const label = page.path;
+
+  if (!existsSync(file)) {
+    fail(`${label}: 缺少 ${file}`);
+    continue;
   }
-}
 
-const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? '';
-if (title.length < 10 || title.length > 70) fail(`title 长度 ${title.length}`);
+  const html = readFileSync(file, 'utf8');
+  const expectedUrl = `${SITE}${page.path}`;
 
-const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
-if (desc.length < 40) fail(`description 过短（${desc.length}）`);
+  /* ── head ─────────────────────────────────────────────────── */
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== expectedUrl) fail(`${label}: canonical 应为 ${expectedUrl}，实际 ${canonical ?? '(缺失)'}`);
 
-const dateUpdate = html.match(/<meta name="dateUpdate" content="([^"]*)"/)?.[1] ?? '';
-if (!/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})?$/.test(dateUpdate)) {
-  fail(`dateUpdate 缺失或格式不正确：${dateUpdate || '(缺失)'}`);
-}
-
-for (const key of ['og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:url']) {
-  if (!html.includes(`property="${key}"`)) fail(`缺少 ${key}`);
-}
-if (!html.includes('name="twitter:card"')) fail('缺少 twitter:card');
-
-const h1s = html.match(/<h1\b/g)?.length ?? 0;
-if (h1s !== 1) fail(`h1 数量为 ${h1s}，应为 1`);
-if (!html.includes('<main>')) fail('缺少 <main> 地标');
-
-/* ── 预渲染正文 ─────────────────────────────────────────────── */
-// 这几段是被 Tab 隐藏的面板，必须出现在 HTML 里，否则又退回「只剩三分之一正文」
-for (const text of ['有爱有闲，共护萌宠', '我是需求方', '免费入驻，不交任何入驻费用', '有爱社区，温暖互助还能赚零花钱']) {
-  if (!html.includes(text)) fail(`预渲染正文缺少「${text}」`);
-}
-
-/* ── JSON-LD ────────────────────────────────────────────────── */
-const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
-if (blocks.length === 0) fail('没有 JSON-LD');
-const types = new Set();
-for (const block of blocks) {
-  try {
-    const parsed = JSON.parse(block[1]);
-    for (const node of parsed['@graph'] ?? [parsed]) types.add(node['@type']);
-  } catch {
-    fail('JSON-LD 无法解析');
+  const robotsMetas = robotsContents(html);
+  if (robotsMetas.length !== 1) {
+    fail(`${label}: robots meta 数量为 ${robotsMetas.length}，应为 1`);
+  } else {
+    const tokens = robotsTokens(robotsMetas[0]);
+    if (!tokens.includes('index') || tokens.includes('noindex') || !tokens.includes('max-image-preview:large')) {
+      fail(`${label}: robots meta 不完整（${robotsMetas[0]}）`);
+    }
   }
-}
-for (const type of ['Organization', 'WebSite', 'Service', 'HowTo', 'FAQPage']) {
-  if (!types.has(type)) fail(`JSON-LD 缺少 ${type}`);
+
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim() ?? '';
+  if (title.length < 10 || title.length > 70) fail(`${label}: title 长度 ${title.length}`);
+  if (seenTitles.has(title)) fail(`${label}: title 与 ${seenTitles.get(title)} 重复`);
+  seenTitles.set(title, label);
+
+  const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  if (desc.length < 40) fail(`${label}: description 过短（${desc.length}）`);
+  if (seenDescriptions.has(desc)) fail(`${label}: description 与 ${seenDescriptions.get(desc)} 重复`);
+  seenDescriptions.set(desc, label);
+
+  const keywords = html.match(/<meta name="keywords" content="([^"]+)"/)?.[1] ?? '';
+  if (!keywords.trim()) fail(`${label}: 缺少 meta keywords`);
+
+  const dateUpdate = html.match(/<meta name="dateUpdate" content="([^"]*)"/)?.[1] ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})?$/.test(dateUpdate)) {
+    fail(`${label}: dateUpdate 缺失或格式不正确：${dateUpdate || '(缺失)'}`);
+  }
+
+  for (const key of ['og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:url']) {
+    if (!html.includes(`property="${key}"`)) fail(`${label}: 缺少 ${key}`);
+  }
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+  if (ogUrl !== expectedUrl) fail(`${label}: og:url 应为 ${expectedUrl}，实际 ${ogUrl ?? '(缺失)'}`);
+  if (!html.includes('name="twitter:card"')) fail(`${label}: 缺少 twitter:card`);
+
+  const h1s = html.match(/<h1\b/g)?.length ?? 0;
+  if (h1s !== 1) fail(`${label}: h1 数量为 ${h1s}，应为 1`);
+  if (!html.includes('<main>')) fail(`${label}: 缺少 <main> 地标`);
+
+  /* ── 预渲染正文 ────────────────────────────────────────────── */
+  for (const text of page.mustContain) {
+    if (!html.includes(text)) fail(`${label}: 预渲染正文缺少「${text}」`);
+  }
+
+  /* ── JSON-LD ───────────────────────────────────────────────── */
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  if (blocks.length === 0) fail(`${label}: 没有 JSON-LD`);
+  const types = new Set();
+  const visibleHtml = html.replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const block of blocks) {
+    try {
+      const parsed = JSON.parse(block[1]);
+      for (const node of parsed['@graph'] ?? [parsed]) {
+        types.add(node['@type']);
+        if (node['@type'] === 'FAQPage') {
+          for (const question of node.mainEntity ?? []) {
+            const name = question?.name ?? '';
+            if (!name) fail(`${label}: FAQPage 存在问题名称为空的条目`);
+            else if (!visibleHtml.includes(name)) fail(`${label}: FAQPage 问题未出现在可见正文：「${name}」`);
+          }
+        }
+      }
+    } catch {
+      fail(`${label}: JSON-LD 无法解析`);
+    }
+  }
+  const requiredTypes =
+    page.path === '/'
+      ? ['Organization', 'WebSite', 'WebPage', 'Service', 'HowTo', 'FAQPage']
+      : ['Organization', 'WebSite', 'WebPage', 'Service', 'BreadcrumbList', 'FAQPage'];
+  for (const type of requiredTypes) {
+    if (!types.has(type)) fail(`${label}: JSON-LD 缺少 ${type}`);
+  }
 }
 
 /* ── robots / llms / sitemap ────────────────────────────────── */
@@ -105,13 +141,21 @@ else {
   const text = readFileSync('dist/llms.txt', 'utf8');
   if (!text.startsWith('# ')) fail('llms.txt 第一行必须是 H1');
   if (!text.includes('Base URL: ')) fail('llms.txt 缺少 Base URL');
+  for (const page of PAGES) {
+    if (!text.includes(`${SITE}${page.path}`)) fail(`llms.txt 缺少页面链接：${SITE}${page.path}`);
+  }
 }
 
 if (!existsSync('dist/sitemap-pages.xml')) fail('缺少 dist/sitemap-pages.xml');
 else {
   const sitemap = readFileSync('dist/sitemap-pages.xml', 'utf8');
   const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
-  if (!locs.includes(`${SITE}/`)) fail('sitemap-pages.xml 缺少首页');
+  if (new Set(locs).size !== locs.length) fail('sitemap-pages.xml 有重复 URL');
+  for (const page of PAGES) {
+    const url = `${SITE}${page.path}`;
+    if (!locs.includes(url)) fail(`sitemap-pages.xml 缺少 ${url}`);
+    if (!existsSync(join('dist', page.out))) fail(`sitemap 条目对应的文件不存在：dist/${page.out}`);
+  }
   if (locs.some((loc) => loc.includes('/terms/'))) fail('sitemap-pages.xml 不应收录 noindex 的 /terms/');
 }
 
@@ -150,7 +194,7 @@ for (const img of ['illust-help.png', 'illust-service.png']) {
 
 /* ── 结果 ───────────────────────────────────────────────────── */
 console.log('── 构建校验 ──────────────────────────────');
-console.log(`  dist/index.html ${(html.length / 1024).toFixed(1)} KB，JSON-LD 类型 ${[...types].join(' / ')}`);
+console.log(`  页面数：${PAGES.length}（${PAGES.map((p) => p.path).join(', ')}）`);
 if (problems.length > 0) {
   console.error(`\n✗ ${problems.length} 项未通过：`);
   for (const p of problems) console.error(`  - ${p}`);

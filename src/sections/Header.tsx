@@ -2,8 +2,13 @@ import { useState, useEffect } from 'react'
 import { PawPrint } from 'lucide-react'
 import { asset } from '@/lib/utils'
 
-export default function Header() {
+interface HeaderProps {
+  isHome?: boolean
+}
+
+export default function Header({ isHome = false }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
+  const homePrefix = isHome ? '' : '/'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,7 +34,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
+          <a href="/" className="flex items-center gap-2 group">
             <img
               src={asset('logo.png')}
               alt="伴宠居"
@@ -45,23 +50,44 @@ export default function Header() {
           </a>
 
           {/* Nav Links - Desktop */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             <a
-              href="#value"
+              href={`${homePrefix}#value`}
               className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
               style={{ color: '#4D4D4D' }}
             >
               服务流
             </a>
             <a
-              href="#flow"
+              href={`${homePrefix}#flow`}
               className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
               style={{ color: '#4D4D4D' }}
             >
               求助流
             </a>
             <a
-              href="#community"
+              href="/pet-boarding/"
+              className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#4D4D4D' }}
+            >
+              宠物寄养
+            </a>
+            <a
+              href="/cat-feeding/"
+              className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#4D4D4D' }}
+            >
+              上门喂猫
+            </a>
+            <a
+              href="/dog-walking/"
+              className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#4D4D4D' }}
+            >
+              上门遛狗
+            </a>
+            <a
+              href={`${homePrefix}#community`}
               className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
               style={{ color: '#4D4D4D' }}
             >
@@ -71,7 +97,7 @@ export default function Header() {
 
           {/* CTA Button */}
           <a
-            href="#community"
+            href={`${homePrefix}#community`}
             className="btn-primary text-sm py-2.5 px-5"
           >
             扫码体验
