@@ -125,6 +125,38 @@ for (const page of PAGES) {
   }
 }
 
+/* ── 页脚产品矩阵 ───────────────────────────────────────────── */
+const SIBLING_URLS = [
+  'https://clicktap.fenghongtech.cn/',
+  'https://cleardeck.fenghongtech.cn/',
+  'https://familygm.fenghongtech.cn/',
+  'https://wakeloop.fenghongtech.cn/',
+];
+for (const page of PAGES) {
+  const file = join('dist', page.out);
+  if (!existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  const marker = html.indexOf('aria-labelledby="footer-products"');
+  if (marker === -1) {
+    fail(`${page.path}: 页脚缺少产品矩阵区块`);
+    continue;
+  }
+  const start = html.lastIndexOf('<section', marker);
+  const end = html.indexOf('</section>', marker);
+  if (start === -1 || end === -1) {
+    fail(`${page.path}: 页脚产品矩阵区块不完整`);
+    continue;
+  }
+  const section = html.slice(start, end);
+  if (!section.includes('烽鸿科技旗下产品')) fail(`${page.path}: 页脚产品矩阵标题缺失`);
+  for (const url of SIBLING_URLS) {
+    if (!section.includes(`href="${url}"`)) fail(`${page.path}: 页脚产品矩阵缺少 ${url}`);
+  }
+  if (section.includes('href="https://www.fenghongtech.cn/"')) {
+    fail(`${page.path}: 页脚产品矩阵不应链接本站自身`);
+  }
+}
+
 /* ── robots / llms / sitemap ────────────────────────────────── */
 if (!existsSync('dist/robots.txt')) fail('缺少 dist/robots.txt');
 else {

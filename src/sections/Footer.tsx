@@ -1,5 +1,6 @@
 import { PawPrint } from 'lucide-react'
 import { asset } from '@/lib/utils'
+import { SIBLING_PRODUCTS } from '@/lib/products'
 
 export default function Footer() {
   return (
@@ -125,40 +126,35 @@ export default function Footer() {
           </div>
 
           {/* 产品矩阵：同一家公司的五个站互链，帮助搜索与 AI 确认实体关系 */}
-          <p className="text-xs text-center" style={{ color: '#666666' }}>
-            北京烽鸿科技出品 ·{' '}
-            <a
-              href="https://clicktap.fenghongtech.cn/"
-              className="transition-colors hover:text-[#FF7A45]"
-              style={{ color: '#8C8C8C' }}
+          <section aria-labelledby="footer-products" className="mt-2 w-full">
+            <h2
+              id="footer-products"
+              className="text-center text-xs font-semibold uppercase tracking-wide"
+              style={{ color: '#666666' }}
             >
-              clicktap
-            </a>{' '}
-            ·{' '}
-            <a
-              href="https://cleardeck.fenghongtech.cn/"
-              className="transition-colors hover:text-[#FF7A45]"
-              style={{ color: '#8C8C8C' }}
-            >
-              御流 ClearDeck
-            </a>{' '}
-            ·{' '}
-            <a
-              href="https://familygm.fenghongtech.cn/"
-              className="transition-colors hover:text-[#FF7A45]"
-              style={{ color: '#8C8C8C' }}
-            >
-              FamilyGM
-            </a>{' '}
-            ·{' '}
-            <a
-              href="https://wakeloop.fenghongtech.cn/"
-              className="transition-colors hover:text-[#FF7A45]"
-              style={{ color: '#8C8C8C' }}
-            >
-              戏精闹钟
-            </a>
-          </p>
+              烽鸿科技旗下产品
+            </h2>
+            <ul className="mt-3 grid list-none gap-3 p-0 text-left sm:grid-cols-2 lg:grid-cols-4">
+              {SIBLING_PRODUCTS.map((product) => (
+                <li key={product.id}>
+                  <a href={product.url} className="group block no-underline">
+                    <span
+                      className="block text-sm font-medium transition-colors group-hover:text-[#FF7A45]"
+                      style={{ color: '#8C8C8C' }}
+                    >
+                      {product.name}
+                    </span>
+                    <span
+                      className="mt-0.5 block text-xs leading-relaxed"
+                      style={{ color: '#666666' }}
+                    >
+                      {product.description}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </footer>
