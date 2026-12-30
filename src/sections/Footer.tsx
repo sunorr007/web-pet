@@ -89,7 +89,7 @@ export default function Footer() {
         {/* Bottom row: Copyright + ICP + 公安备案 */}
         <div className="flex flex-col items-center gap-3">
           <p className="text-sm text-center" style={{ color: '#8C8C8C' }}>
-            &copy; 2025 伴宠居 BANCHONGJU. All rights reserved.
+            &copy; {new Date().getFullYear()} 伴宠居 BANCHONGJU. All rights reserved.
           </p>
 
           {/* 备案信息行 */}

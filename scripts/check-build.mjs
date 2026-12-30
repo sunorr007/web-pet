@@ -94,6 +94,33 @@ for (const page of PAGES) {
     if (!html.includes(text)) fail(`${label}: 预渲染正文缺少「${text}」`);
   }
 
+  /* ── 可见性 / 图片 / 内链 ─────────────────────────────────── */
+  const mainBlock = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  if (/opacity:\s*0(?![.\d])/.test(mainBlock)) {
+    fail(`${label}: <main> 中存在 opacity:0 的正文（预渲染快照未到终态）`);
+  }
+  if (/id="flow-panel-help"[^>]*class="[^"]*hidden|class="[^"]*hidden[^"]*"[^>]*id="flow-panel-help"/.test(html)) {
+    fail(`${label}: 需求方流程面板默认被隐藏（HowTo 对应的步骤不可见）`);
+  }
+  for (const tag of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\balt=/.test(tag[0])) fail(`${label}: 存在缺少 alt 的图片`);
+  }
+  for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    let href = match[1];
+    if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
+    if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+    else if (href.startsWith('http') || href.startsWith('//')) continue;
+    if (!href.startsWith('/')) continue;
+    const clean = href.split('#')[0].split('?')[0];
+    if (!clean || clean === '/') continue;
+    const candidate = join('dist', clean.replace(/^\/+/, ''), clean.endsWith('/') ? 'index.html' : '');
+    const alt = clean.endsWith('/') ? candidate : join('dist', clean.replace(/^\/+/, ''), 'index.html');
+    if (!existsSync(candidate) && !existsSync(alt)) {
+      // 允许 /download/latest 之类的 Worker 路由
+      if (!clean.startsWith('/download/')) fail(`${label}: 站内链接指向不存在的页面 ${href}`);
+    }
+  }
+
   /* ── JSON-LD ───────────────────────────────────────────────── */
   const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   if (blocks.length === 0) fail(`${label}: 没有 JSON-LD`);
@@ -109,6 +136,18 @@ for (const page of PAGES) {
             const name = question?.name ?? '';
             if (!name) fail(`${label}: FAQPage 存在问题名称为空的条目`);
             else if (!visibleHtml.includes(name)) fail(`${label}: FAQPage 问题未出现在可见正文：「${name}」`);
+            const answer = question?.acceptedAnswer?.text ?? '';
+            if (answer && !visibleHtml.includes(answer)) {
+              fail(`${label}: FAQPage 答案未出现在可见正文：「${name}」`);
+            }
+          }
+        }
+        if (node['@type'] === 'HowTo') {
+          for (const step of node.step ?? []) {
+            const stepName = step?.name ?? '';
+            if (stepName && !visibleHtml.includes(stepName)) {
+              fail(`${label}: HowTo 步骤未出现在可见正文：「${stepName}」`);
+            }
           }
         }
       }
@@ -119,7 +158,9 @@ for (const page of PAGES) {
   const requiredTypes =
     page.path === '/'
       ? ['Organization', 'WebSite', 'WebPage', 'Service', 'HowTo', 'FAQPage']
-      : ['Organization', 'WebSite', 'WebPage', 'Service', 'BreadcrumbList', 'FAQPage'];
+      : page.path === '/about/'
+        ? ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList']
+        : ['Organization', 'WebSite', 'WebPage', 'Service', 'BreadcrumbList', 'FAQPage'];
   for (const type of requiredTypes) {
     if (!types.has(type)) fail(`${label}: JSON-LD 缺少 ${type}`);
   }

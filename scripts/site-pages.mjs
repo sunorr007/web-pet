@@ -16,8 +16,13 @@ export const PAGES = [
       '我是需求方',
       '免费入驻，不交任何入驻费用',
       '有爱社区，温暖互助还能赚零花钱',
-      '宠物寄养多少钱一天',
+      '发布需求后多久有人接单',
     ],
+  },
+  {
+    path: '/about/',
+    out: 'about/index.html',
+    mustContain: ['关于伴宠居与北京烽鸿科技', '北京烽鸿科技有限责任公司', '烽鸿科技旗下产品', 'ClickTap 轻点点'],
   },
   {
     path: '/pet-boarding/',

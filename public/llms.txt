@@ -25,6 +25,7 @@ Base URL: https://www.fenghongtech.cn/
 
 ## 页面 / Pages
 
+- [关于伴宠居与烽鸿科技](https://www.fenghongtech.cn/about/)：公司主体、联系方式、备案信息与产品矩阵。
 - [宠物寄养](https://www.fenghongtech.cn/pet-boarding/)：家庭式宠物寄养、猫咪寄养、狗狗寄养、临时托管、北京宠物寄养与价格说明。
 - [上门喂猫](https://www.fenghongtech.cn/cat-feeding/)：猫咪上门喂养、换粮换水、清理猫砂、上门喂猫服务流程与收费。
 - [上门遛狗](https://www.fenghongtech.cn/dog-walking/)：同城上门遛狗、代遛狗、上门遛狗收费与注意事项。
@@ -39,6 +40,11 @@ Base URL: https://www.fenghongtech.cn/
 
 - 邮箱：banchongju@fenghongtech.cn
 - 隐私政策：https://privacy.fenghongtech.cn/
-- 产品矩阵：clicktap（Android 自动化）、御流 ClearDeck（Android 网络防火墙）、FamilyGM（街机/NES 模拟器）、戏精闹钟 Wake Loop（Android 闹钟）。
+- 产品矩阵：
+  - [ClickTap 轻点点](https://clicktap.fenghongtech.cn/)：Android 自动点击器 — 无障碍手势录制与定时任务
+  - [ClearDeck 御流](https://cleardeck.fenghongtech.cn/)：Android 广告与跟踪拦截 — 本地 VPN 防火墙，免 root
+  - [FamilyGM](https://familygm.fenghongtech.cn/)：街机与红白机模拟器 — 经典游戏 ROM 下载与离线游玩
+  - [戏精闹钟 Wake Loop](https://wakeloop.fenghongtech.cn/)：关不掉的闹钟 — 扫码、走路、做题才能停
+  - 公司页：https://www.fenghongtech.cn/about/
 
-Last updated: 2026-12-17
+Last updated: 2026-12-30

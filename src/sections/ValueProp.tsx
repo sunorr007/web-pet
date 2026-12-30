@@ -135,6 +135,8 @@ export default function ValueProp() {
                     src={tab.image}
                     alt={tab.title}
                     className="w-full h-auto object-cover"
+                    loading="lazy"
+                    decoding="async"
                     style={{ aspectRatio: '1/1' }}
                   />
                 </div>

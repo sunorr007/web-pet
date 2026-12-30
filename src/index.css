@@ -36,7 +36,7 @@
   }
 
   body {
-    font-family: "Noto Sans SC", "PingFang SC", "Helvetica Neue", sans-serif;
+    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", sans-serif;
     background-color: var(--color-cream);
     color: var(--color-text);
     line-height: 1.75;

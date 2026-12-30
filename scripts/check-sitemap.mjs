@@ -124,6 +124,13 @@ for (const loc of childLocs) {
   if (locs.length > MAX_URLS) {
     errors.push(`${loc} 有 ${locs.length} 条 URL，超过 50000 上限`);
   }
+  const lastmods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1].trim());
+  if (lastmods.length < locs.length) errors.push(`${loc} 有 ${locs.length} 条 URL，但只有 ${lastmods.length} 条 lastmod`);
+  for (const value of lastmods) {
+    if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}Z?)?$/.test(value)) {
+      errors.push(`${loc} 的 lastmod 格式不合法：${value}`);
+    }
+  }
   const children = new Set();
   for (const child of locs) {
     let childUrl;

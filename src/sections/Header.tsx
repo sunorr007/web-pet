@@ -87,7 +87,7 @@ export default function Header({ isHome = false }: HeaderProps) {
               上门遛狗
             </a>
             <a
-              href={`${homePrefix}#community`}
+              href="/about/"
               className="text-sm font-medium transition-colors hover:text-[#FF7A45]"
               style={{ color: '#4D4D4D' }}
             >

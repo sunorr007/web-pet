@@ -21,6 +21,11 @@ export default function LandingPage({ page }: Props) {
         }}
       >
         <div className="max-w-4xl mx-auto text-center">
+          <nav aria-label="面包屑" className="mb-4 text-sm" style={{ color: '#8C8C8C' }}>
+            <a href="/" className="no-underline hover:text-[#FF7A45]">首页</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{page.h1}</span>
+          </nav>
           <p
             className="text-sm font-semibold uppercase tracking-widest mb-4"
             style={{ color: '#FF7A45' }}

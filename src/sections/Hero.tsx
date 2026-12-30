@@ -34,6 +34,9 @@ export default function Hero() {
               }}
             >
               有爱有闲，共护萌宠
+              <span className="block text-base sm:text-lg font-semibold mt-3" style={{ color: '#FF7A45', letterSpacing: 0 }}>
+                同城宠物互助平台 · 宠物寄养与上门喂养
+              </span>
             </h1>
 
             <p
@@ -78,7 +81,7 @@ export default function Hero() {
                 <Heart className="w-4 h-4" />
                 我要提供服务
               </a>
-              <a href="#flow" className="btn-outline justify-center">
+              <a href="#flow" className="btn-outline justify-center" data-help-cta>
                 <MapPin className="w-4 h-4" />
                 我需要帮助
               </a>

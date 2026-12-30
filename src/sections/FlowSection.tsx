@@ -86,7 +86,7 @@ const helpFlow: Step[] = [
 ]
 
 export default function FlowSection() {
-  const [activeTab, setActiveTab] = useState<'service' | 'help'>('service')
+  const [activeTab, setActiveTab] = useState<'service' | 'help'>('help')
   const flows = [
     { id: 'service' as const, label: '我是服务方', icon: HandHeart, steps: serviceFlow },
     { id: 'help' as const, label: '我是需求方', icon: Search, steps: helpFlow },
@@ -210,6 +210,8 @@ export default function FlowSection() {
                           src={step.image}
                           alt={step.title}
                           className="w-full h-auto object-cover"
+                          loading="lazy"
+                          decoding="async"
                           style={{ aspectRatio: '3/4' }}
                         />
                       </div>

@@ -19,6 +19,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: path.resolve(__dirname, "index.html"),
+        about: path.resolve(__dirname, "about/index.html"),
         petBoarding: path.resolve(__dirname, "pet-boarding/index.html"),
         catFeeding: path.resolve(__dirname, "cat-feeding/index.html"),
         dogWalking: path.resolve(__dirname, "dog-walking/index.html"),

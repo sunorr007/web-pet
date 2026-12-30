@@ -14,6 +14,7 @@ import CatFeedingPage from './pages/CatFeeding'
 import DogWalkingPage from './pages/DogWalking'
 import PetSitterPlatformPage from './pages/PetSitterPlatform'
 import PetServicePartnerPage from './pages/PetServicePartner'
+import AboutPage from './pages/About'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -110,6 +111,14 @@ function App() {
         element={
           <SiteShell>
             <PetSitterPlatformPage />
+          </SiteShell>
+        }
+      />
+      <Route
+        path="/about/"
+        element={
+          <SiteShell>
+            <AboutPage />
           </SiteShell>
         }
       />

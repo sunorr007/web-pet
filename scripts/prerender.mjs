@@ -133,6 +133,16 @@ try {
         }
         window.scrollTo(0, 0)
         await sleep(600)
+        // 把仍在动画起始态 (opacity<1 / 位移) 的正文元素强制推到终态，
+        // 避免 GSAP 时序波动把 opacity:0 写进静态快照。
+        document.querySelectorAll('main *').forEach((el) => {
+          const cs = getComputedStyle(el)
+          if (Number(cs.opacity) < 1) {
+            el.style.opacity = '1'
+            el.style.transform = 'none'
+          }
+        })
+        await sleep(150)
       })
 
       const html = await page.content()
