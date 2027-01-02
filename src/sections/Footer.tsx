@@ -77,6 +77,13 @@ export default function Footer() {
             >
               隐私政策
             </a>
+            <a
+              href="/about/"
+              className="text-sm transition-colors hover:text-[#FF7A45]"
+              style={{ color: '#8C8C8C' }}
+            >
+              关于烽鸿科技
+            </a>
           </div>
         </div>
 
@@ -125,7 +132,7 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* 产品矩阵：同一家公司的五个站互链，帮助搜索与 AI 确认实体关系 */}
+          {/* 产品矩阵：同一家公司的六个站互链，帮助搜索与 AI 确认实体关系 */}
           <section aria-labelledby="footer-products" className="mt-2 w-full">
             <h2
               id="footer-products"
@@ -134,7 +141,7 @@ export default function Footer() {
             >
               烽鸿科技旗下产品
             </h2>
-            <ul className="mt-3 grid list-none gap-3 p-0 text-left sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-3 grid list-none gap-3 p-0 text-left sm:grid-cols-2 lg:grid-cols-5">
               {SIBLING_PRODUCTS.map((product) => (
                 <li key={product.id}>
                   <a href={product.url} className="group block no-underline">

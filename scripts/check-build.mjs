@@ -159,7 +159,7 @@ for (const page of PAGES) {
     page.path === '/'
       ? ['Organization', 'WebSite', 'WebPage', 'Service', 'HowTo', 'FAQPage']
       : page.path === '/about/'
-        ? ['Organization', 'WebSite', 'WebPage', 'BreadcrumbList']
+        ? ['Organization', 'WebSite', 'WebPage', 'ItemList', 'BreadcrumbList']
         : ['Organization', 'WebSite', 'WebPage', 'Service', 'BreadcrumbList', 'FAQPage'];
   for (const type of requiredTypes) {
     if (!types.has(type)) fail(`${label}: JSON-LD 缺少 ${type}`);
@@ -168,10 +168,11 @@ for (const page of PAGES) {
 
 /* ── 页脚产品矩阵 ───────────────────────────────────────────── */
 const SIBLING_URLS = [
-  'https://clicktap.fenghongtech.cn/',
-  'https://cleardeck.fenghongtech.cn/',
+  'https://clicktap.fenghongtech.cn/zh/',
+  'https://cleardeck.fenghongtech.cn/zh/',
   'https://familygm.fenghongtech.cn/',
-  'https://wakeloop.fenghongtech.cn/',
+  'https://wakeloop.fenghongtech.cn/zh/',
+  'https://lannear.fenghongtech.cn/zh/',
 ];
 for (const page of PAGES) {
   const file = join('dist', page.out);
@@ -196,6 +197,9 @@ for (const page of PAGES) {
   if (section.includes('href="https://www.fenghongtech.cn/"')) {
     fail(`${page.path}: 页脚产品矩阵不应链接本站自身`);
   }
+  if (!html.includes('href="/about/"')) {
+    fail(`${page.path}: 页脚缺少公司枢纽链接`);
+  }
 }
 
 /* ── robots / llms / sitemap ────────────────────────────────── */
@@ -216,6 +220,21 @@ else {
   if (!text.includes('Base URL: ')) fail('llms.txt 缺少 Base URL');
   for (const page of PAGES) {
     if (!text.includes(`${SITE}${page.path}`)) fail(`llms.txt 缺少页面链接：${SITE}${page.path}`);
+  }
+  for (const sibling of [
+    'https://clicktap.fenghongtech.cn/zh/',
+    'https://clicktap.fenghongtech.cn/en/',
+    'https://cleardeck.fenghongtech.cn/zh/',
+    'https://cleardeck.fenghongtech.cn/en/',
+    'https://familygm.fenghongtech.cn/',
+    'https://familygm.fenghongtech.cn/en/',
+    'https://wakeloop.fenghongtech.cn/zh/',
+    'https://wakeloop.fenghongtech.cn/en/',
+    'https://lannear.fenghongtech.cn/zh/',
+    'https://lannear.fenghongtech.cn/en/',
+    'https://www.fenghongtech.cn/about/',
+  ]) {
+    if (!text.includes(sibling)) fail(`llms.txt 缺少互链：${sibling}`);
   }
 }
 

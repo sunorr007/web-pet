@@ -37,15 +37,16 @@
       "name": "烽鸿科技",
       "legalName": "北京烽鸿科技有限责任公司",
       "alternateName": "Beijing Fenghong Technology Co., Ltd.",
-      "brand": { "@type": "Brand", "name": "伴宠居", "alternateName": "BANCHONGJU" },
-      "url": "https://www.fenghongtech.cn/",
+      "url": "https://www.fenghongtech.cn/about/",
       "logo": "https://www.fenghongtech.cn/logo.png",
-      "email": "banchongju@fenghongtech.cn",
+      "email": "support@fenghongtech.cn",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "CN",
+        "addressRegion": "北京市",
+        "addressLocality": "北京"
+      },
       "sameAs": [
-        "https://clicktap.fenghongtech.cn/",
-        "https://cleardeck.fenghongtech.cn/",
-        "https://familygm.fenghongtech.cn/",
-        "https://wakeloop.fenghongtech.cn/",
         "https://github.com/sunorr007"
       ]
     },
@@ -55,7 +56,9 @@
       "url": "https://www.fenghongtech.cn/",
       "name": "伴宠居",
       "inLanguage": "zh-CN",
-      "publisher": { "@id": "https://www.fenghongtech.cn/#organization" }
+      "publisher": {
+        "@id": "https://www.fenghongtech.cn/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -63,14 +66,123 @@
       "url": "https://www.fenghongtech.cn/about/",
       "name": "关于我们：北京烽鸿科技与伴宠居",
       "inLanguage": "zh-CN",
-      "isPartOf": { "@id": "https://www.fenghongtech.cn/#website" },
-      "about": { "@id": "https://www.fenghongtech.cn/#organization" }
+      "isPartOf": {
+        "@id": "https://www.fenghongtech.cn/#website"
+      },
+      "about": {
+        "@id": "https://www.fenghongtech.cn/#organization"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.fenghongtech.cn/about/#products",
+      "name": "烽鸿科技旗下产品",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebSite",
+            "@id": "https://www.fenghongtech.cn/#website",
+            "name": "伴宠居",
+            "url": "https://www.fenghongtech.cn/",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://clicktap.fenghongtech.cn/#software",
+            "name": "ClickTap 轻点点",
+            "url": "https://clicktap.fenghongtech.cn/zh/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Android",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://cleardeck.fenghongtech.cn/#software",
+            "name": "ClearDeck 御流",
+            "url": "https://cleardeck.fenghongtech.cn/zh/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Android",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://familygm.fenghongtech.cn/#software",
+            "name": "FamilyGM",
+            "url": "https://familygm.fenghongtech.cn/",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Android",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://wakeloop.fenghongtech.cn/#software",
+            "name": "戏精闹钟 Wake Loop",
+            "url": "https://wakeloop.fenghongtech.cn/zh/",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Android",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareApplication",
+            "@id": "https://lannear.fenghongtech.cn/#software",
+            "name": "邻网 LanNear",
+            "url": "https://lannear.fenghongtech.cn/zh/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Android",
+            "publisher": {
+              "@id": "https://www.fenghongtech.cn/#organization"
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.fenghongtech.cn/" },
-        { "@type": "ListItem", "position": 2, "name": "关于我们", "item": "https://www.fenghongtech.cn/about/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://www.fenghongtech.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "关于我们",
+          "item": "https://www.fenghongtech.cn/about/"
+        }
       ]
     }
   ]
